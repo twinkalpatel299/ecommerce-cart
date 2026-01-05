@@ -1,0 +1,32 @@
+ @vite(['resources/js/app.jsx', "resources/js/Pages/{$page['component']}.jsx"])
+
+
+
+composer create-project laravel/laravel ecommerce-cart
+cd ecommerce-cart
+composer require laravel/breeze --dev
+php artisan breeze:install react
+npm install && npm run dev
+php artisan migrate
+Create models/migrations:
+
+bash
+php artisan make:model Product -m
+php artisan make:model Cart -m  
+php artisan make:model CartItem -m
+php artisan make:model Order -m
+php artisan make:model OrderItem -m
+php artisan make:job SendLowStockNotification
+php artisan make:mail LowStockMail --markdown=emails.low_stock
+php artisan make:command SendDailySalesReport
+php artisan make:mail DailySalesReportMail --markdown=emails.daily_sales
+php artisan queue:table
+php artisan migrate
+
+
+
+User hasOne Cart, hasMany Order.
+
+Cart hasMany CartItem.
+
+Product hasMany CartItem and OrderItem.
